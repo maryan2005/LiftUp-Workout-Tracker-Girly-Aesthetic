@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="LiftUp is a simple, beautiful workout tracker for recording exercises and tracking gym progress.">
+  <title>LiftUp | Workout Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="code/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="LiftUp home">
+        <span class="brand-mark">L</span><span>Lift<span class="brand-accent">Up</span></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span> Dashboard</button>
+        <button class="nav-link" data-view="workouts"><span class="nav-icon">▤</span> Workout history</button>
+        <button class="nav-link" data-view="progress"><span class="nav-icon">↗</span> Progress</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <div class="tip-icon">✦</div>
+          <strong>Small steps add up.</strong>
+          <p>Log each workout and watch your consistency grow.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">M</div>
+          <div><strong>My workspace</strong><span>Personal tracker</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">L</span> Lift<span class="brand-accent">Up</span></div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="page-label">Dashboard</strong></div>
+        <button class="button button-primary top-add" id="open-workout-top">＋ Log workout</button>
+      </header>
+
+      <section class="view active" id="dashboard-view">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="today-label">YOUR FITNESS JOURNEY</p>
+            <h1>Keep showing up<span class="heading-dot">.</span></h1>
+            <p class="subheading">A little progress each day adds up to big results.</p>
+          </div>
+          <button class="button button-primary desktop-add" id="open-workout">＋ Log a workout</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>Total workouts</span><span class="stat-icon purple">▤</span></div>
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-foot">Workouts logged</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>This week</span><span class="stat-icon green">◷</span></div>
+            <div class="stat-value" id="stat-week">0</div>
+            <div class="stat-foot">Workouts in the last 7 days</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Exercises logged</span><span class="stat-icon orange">✦</span></div>
+            <div class="stat-value" id="stat-exercises">0</div>
+            <div class="stat-foot">Across all workouts</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Total volume</span><span class="stat-icon blue">↗</span></div>
+            <div class="stat-value" id="stat-volume">0</div>
+            <div class="stat-foot">Weight × reps (lb)</div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel recent-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">YOUR ACTIVITY</p><h2>Recent workouts</h2></div>
+              <button class="text-button" data-go="workouts">View all →</button>
+            </div>
+            <div id="recent-list" class="workout-list">
+              <div class="empty-state"><div class="empty-icon">✦</div><strong>Your first workout starts here</strong><p>Log a workout to see your activity and progress.</p></div>
+            </div>
+          </section>
+          <section class="panel quick-panel">
+            <div class="panel-heading"><div><p class="eyebrow">QUICK START</p><h2>What are we training?</h2></div></div>
+            <p class="quick-copy">Choose a workout type to get started. You can add exercises and details next.</p>
+            <div class="quick-types">
+              <button class="type-card" data-quick-type="Strength"><span class="type-emoji">🏋️</span><span><strong>Strength</strong><small>Weights & resistance</small></span><span class="type-arrow">↗</span></button>
+              <button class="type-card" data-quick-type="Cardio"><span class="type-emoji">🏃</span><span><strong>Cardio</strong><small>Move and build stamina</small></span><span class="type-arrow">↗</span></button>
+              <button class="type-card" data-quick-type="Full body"><span class="type-emoji">⚡</span><span><strong>Full body</strong><small>A little bit of everything</small></span><span class="type-arrow">↗</span></button>
+              <button class="type-card" data-quick-type="Other"><span class="type-emoji">＋</span><span><strong>Something else</strong><small>Create your own session</small></span><span class="type-arrow">↗</span></button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="workouts-view">
+        <div class="page-heading"><div><p class="eyebrow">YOUR TRAINING LOG</p><h1>Workout history<span class="heading-dot">.</span></h1><p class="subheading">Every session is a step forward.</p></div><button class="button button-primary" id="history-add">＋ Log workout</button></div>
+        <section class="panel">
+          <div class="history-toolbar">
+            <div class="search-wrap"><span>⌕</span><input id="search-workouts" type="search" placeholder="Search workouts or exercises..." aria-label="Search workouts"></div>
+            <select id="filter-type" aria-label="Filter by workout type"><option value="">All workout types</option><option>Strength</option><option>Cardio</option><option>Full body</option><option>Upper body</option><option>Lower body</option><option>Other</option></select>
+          </div>
+          <div id="history-list" class="workout-list">
+            <div class="empty-state"><div class="empty-icon">▤</div><strong>No workouts yet</strong><p>Your saved workouts will appear here.</p></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="progress-view">
+        <div class="page-heading"><div><p class="eyebrow">THE BIG PICTURE</p><h1>Your progress<span class="heading-dot">.</span></h1><p class="subheading">Look back at the work you have put in.</p></div></div>
+        <div class="stats-grid progress-stats">
+          <article class="stat-card"><div class="stat-top"><span>Workouts</span><span class="stat-icon purple">▤</span></div><div class="stat-value" id="progress-total">0</div><div class="stat-foot">Total sessions</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Active days</span><span class="stat-icon green">◷</span></div><div class="stat-value" id="progress-days">0</div><div class="stat-foot">Days with a workout</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Exercises</span><span class="stat-icon orange">✦</span></div><div class="stat-value" id="progress-exercises">0</div><div class="stat-foot">Exercise entries</div></article>
+        </div>
+        <section class="panel chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">CONSISTENCY</p><h2>Workouts over the last 7 days</h2></div><span class="chart-legend"><i></i> Workouts</span></div>
+          <div id="weekly-chart" class="bar-chart" aria-label="Chart showing workouts over the last seven days"></div>
+        </section>
+        <section class="panel exercise-progress">
+          <div class="panel-heading"><div><p class="eyebrow">STRENGTH TRACKING</p><h2>Exercise progress</h2></div></div>
+          <p class="muted">Compare the heaviest weight you have recorded for an exercise over time.</p>
+          <div class="progress-controls"><select id="progress-exercise" aria-label="Choose exercise"><option value="">Choose an exercise</option></select></div>
+          <div id="exercise-chart" class="exercise-chart"><div class="empty-state compact"><strong>Choose an exercise</strong><p>Progress will appear when you have logged it more than once.</p></div></div>
+        </section>
+      </section>
+
+      <footer class="footer"><span>LiftUp Workout Tracker</span><span>Your data stays in this browser.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="workout-modal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header"><div><p class="eyebrow">WORKOUT DETAILS</p><h2 id="modal-title">Log a workout</h2></div><button class="icon-button" id="close-modal" aria-label="Close">×</button></div>
+      <form id="workout-form">
+        <input type="hidden" id="workout-id">
+        <div class="form-grid">
+          <label class="field full">Workout name<input id="workout-name" type="text" placeholder="e.g. Monday strength session" maxlength="60" required></label>
+          <label class="field">Workout type<select id="workout-type" required><option value="Strength">Strength</option><option value="Cardio">Cardio</option><option value="Full body">Full body</option><option value="Upper body">Upper body</option><option value="Lower body">Lower body</option><option value="Other">Other</option></select></label>
+          <label class="field">Date<input id="workout-date" type="date" required></label>
+          <label class="field full">Notes <span class="optional">(optional)</span><textarea id="workout-notes" rows="2" placeholder="How did the workout feel?"></textarea></label>
+        </div>
+        <div class="exercise-section">
+          <div class="exercise-heading"><div><h3>Exercises</h3><p>Add each exercise and its training details.</p></div><button type="button" class="button button-outline button-small" id="add-exercise">＋ Add exercise</button></div>
+          <div id="exercise-rows"></div>
+        </div>
+        <div class="form-error" id="form-error" role="alert"></div>
+        <div class="modal-actions"><button type="button" class="button button-ghost" id="cancel-modal">Cancel</button><button type="submit" class="button button-primary" id="save-workout">Save workout</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="code/app.js"></script>
+</body>
+</html>
